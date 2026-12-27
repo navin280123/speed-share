@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
   <meta name="referrer" content="no-referrer">
   <title>Privacy Policy · SpeedShare</title>
-  <meta name="description" content="Privacy Policy for SpeedShare Web (WebRTC P2P) and SpeedShare Native apps.">
+  <meta name="description" content="Privacy Policy for SpeedShare Native Apps (Android, iOS, macOS, Windows, Linux) and SpeedShare Web (WebRTC P2P).">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -20,7 +20,7 @@
           <span class="brand-pill">LEGAL</span>
         </div>
         <h1>Privacy Policy</h1>
-        <p>Last updated: December 8, 2026</p>
+        <p>Last updated: December 27, 2026</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <a class="btn btn-sm" href="terms.html">Terms of Use</a>
@@ -31,30 +31,49 @@
     <div class="content-wrap" style="max-width:860px; width:100%; margin:0 auto;">
       <article class="card legal-doc">
         <p>
-          SpeedShare values your privacy. This Privacy Policy explains how both the <strong>SpeedShare Web</strong> browser application and the <strong>SpeedShare native applications</strong> handle network metadata and local data.
+          SpeedShare values your privacy. This Privacy Policy explains how both the <strong>SpeedShare native applications</strong> (Android, Android TV, iOS, macOS, Windows, and Linux) and <strong>SpeedShare Web</strong> (<a href="https://speedsharenow.web.app" target="_blank" rel="noopener noreferrer">speedsharenow.web.app</a>) handle data, device permissions, and network metadata.
         </p>
 
-        <h2>1. Zero Server Storage for Your Files</h2>
+        <h2>1. Summary &amp; Zero Server Storage</h2>
         <p>
-          SpeedShare does <strong>not</strong> require user accounts, does <strong>not</strong> include analytics or advertising trackers, and does <strong>not</strong> upload, store, or inspect transferred files on any SpeedShare backend server.
+          SpeedShare does <strong>not</strong> require user accounts, does <strong>not</strong> include analytics or advertising trackers, does <strong>not</strong> sell or share personal data for advertising, and does <strong>not</strong> upload, store, or inspect transferred files on any SpeedShare backend server.
         </p>
         <ul>
-          <li><strong>SpeedShare Web (WebRTC):</strong> Files travel directly between connected browsers using DTLS-encrypted WebRTC data channels. Received files stay in browser memory only until saved or closed.</li>
-          <li><strong>SpeedShare Native Apps:</strong> Transfers, folder browsing, and media streaming happen directly across your local Wi-Fi network or hotspot without external servers.</li>
+          <li><strong>Native Local Mode (Wi-Fi / Hotspot / LAN Web Portal):</strong> Device discovery, file transfers, remote folder browsing, and media streaming happen directly inside your local network.</li>
+          <li><strong>SpeedShare Web (WebRTC P2P):</strong> Files travel directly between connected browsers using DTLS-encrypted WebRTC data channels. Received files stay in browser memory only until saved or closed.</li>
         </ul>
 
-        <h2>2. Network Infrastructure Used by SpeedShare Web</h2>
+        <h2>2. SpeedShare Native Apps (Android, iOS, macOS, Windows, Linux)</h2>
         <p>
-          To establish direct browser-to-browser connections across the internet without installation, SpeedShare Web contacts third-party network infrastructure that receives standard internet metadata (including your IP address, port, timestamps, and HTTP request headers such as User-Agent):
+          In native mode, devices communicate directly over your local Wi-Fi or mobile hotspot using local UDP discovery (ports <code>8081</code>, <code>8083</code>, <code>8085</code>), local TCP transfers (default port <code>8080</code>), and embedded local HTTP servers (ports <code>8082</code>, <code>8084</code>, <code>8085</code>) with optional 4-digit PIN lock and Camera Photos date-range privacy filters. External network requests occur only when you manually open an outbound link (store listings, installer downloads, developer profile links, or external media players).
+        </p>
+        <p><strong>Device Permissions &amp; Why We Request Them</strong> (none of this data leaves your device to SpeedShare servers):</p>
+        <ul>
+          <li><strong>Storage / All Files Access:</strong> Used on Android (including Android 11+ <code>MANAGE_EXTERNAL_STORAGE</code>) strictly to pick, save, browse, and share files and folders directly across your local network.</li>
+          <li><strong>Photos, Videos &amp; Audio / Photo Library:</strong> Used to select media to send or stream locally and to save received photos and videos to your device.</li>
+          <li><strong>Local Network, Wi-Fi &amp; Multicast:</strong> Used (including <code>NEARBY_WIFI_DEVICES</code>, <code>CHANGE_WIFI_MULTICAST_STATE</code>, and iOS Local Network permission) to read your local IP address and discover nearby SpeedShare devices on the same LAN.</li>
+          <li><strong>Location:</strong> Required by Android and iOS OS APIs for Wi-Fi network state and nearby peer discovery. <strong>SpeedShare never collects, stores, tracks, or transmits your GPS location.</strong></li>
+          <li><strong>Foreground Service &amp; Wake Lock:</strong> Keeps active transfers, folder sharing, and media streaming reliable when your screen turns off or the app runs in the background.</li>
+          <li><strong>Internet Permission:</strong> Required by mobile operating systems for local TCP/UDP sockets, embedded LAN HTTP servers, and outbound links you tap manually.</li>
+        </ul>
+        <p><strong>On-Device App Data &amp; Deletion:</strong></p>
+        <ul>
+          <li>App preferences (device name, theme, download folder, listen port, history toggle) and optional transfer history (up to 250 local records: file name, path, size, direction, peer name, timestamp) are stored strictly on your device.</li>
+          <li>You can disable history recording, clear history inside <strong>Activity</strong> / <strong>Settings</strong>, or remove all app data by uninstalling SpeedShare.</li>
+        </ul>
+
+        <h2>3. Network Infrastructure Used by SpeedShare Web</h2>
+        <p>
+          To pair two browsers over the internet without installation, SpeedShare Web contacts third-party network infrastructure that processes standard internet metadata (such as IP addresses, UDP/TCP ports, timestamps, and HTTP headers like <code>User-Agent</code>):
         </p>
         <ul>
-          <li><strong>Firebase Hosting (Google) &amp; GitHub Pages:</strong> Static web application files are served via Firebase Hosting (<a href="https://speedsharenow.web.app" target="_blank" rel="noopener noreferrer">speedsharenow.web.app</a>, governed by the <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Google / Firebase Privacy Policy</a>) and/or GitHub Pages (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>), which may log standard HTTP visitor metadata such as IP address and User-Agent.</li>
+          <li><strong>Firebase Hosting (Google) &amp; GitHub Pages:</strong> Static web application files are served via Firebase Hosting (<a href="https://speedsharenow.web.app" target="_blank" rel="noopener noreferrer">speedsharenow.web.app</a>, governed by the <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Google / Firebase Privacy Policy</a>) and GitHub Pages (<a href="https://navin280123.github.io/speed-share/" target="_blank" rel="noopener noreferrer">navin280123.github.io/speed-share/</a>, governed by the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>).</li>
           <li><strong>PeerJS Cloud Signaling (<code>0.peerjs.com</code>):</strong> Registers temporary 6-digit pairing codes (<code>speedshare-web-v1-xxxxxx</code>) and relays WebRTC SDP offers/answers and ICE candidates (which contain IP addresses) during pairing.</li>
-          <li><strong>Google &amp; Twilio STUN Servers:</strong> Queries <code>stun.l.google.com:19302</code>, <code>stun1.l.google.com:19302</code>, and <code>global.stun.twilio.com:3478</code> to discover public IP/port mappings for NAT traversal.</li>
-          <li><strong>No External JavaScript CDNs:</strong> Third-party open-source libraries (PeerJS and qrcode-generator) are self-hosted directly from this origin so no third-party CDN script requests occur.</li>
+          <li><strong>Google &amp; Twilio STUN Servers:</strong> Queries <code>stun.l.google.com:19302</code>, <code>stun1.l.google.com:19302</code>, and <code>global.stun.twilio.com:3478</code> strictly to discover public IP/port mappings for NAT traversal.</li>
+          <li><strong>No External JavaScript CDNs:</strong> Required libraries (PeerJS and qrcode-generator) are self-hosted directly from this origin so no third-party CDN script requests occur.</li>
         </ul>
 
-        <h2>3. Local Browser Storage &amp; Device Nickname</h2>
+        <h2>4. Browser Local Storage &amp; Device Nickname (Web App)</h2>
         <p>
           SpeedShare Web stores functional state strictly in your browser's <code>localStorage</code> and never transmits it to analytics services:
         </p>
@@ -63,26 +82,32 @@
           <li><code>speedshare_web_history_v1</code>: Up to 200 local transfer records (file name, byte size, send/receive direction, peer nickname, and timestamp).</li>
         </ul>
         <p>
-          You can clear transfer history in the <strong>Activity</strong> tab or wipe all saved preferences and history at once using <strong>Clear all browser data</strong> in <strong>Settings</strong>.
+          You can clear transfer history in the <strong>Activity</strong> tab or wipe all saved preferences, history, and in-memory received files at once using <strong>Clear all browser data</strong> in <strong>Settings</strong> (or via browser site settings).
         </p>
 
-        <h2>4. Security &amp; Pairing Consent</h2>
+        <h2>5. Security &amp; Pairing Consent</h2>
         <ul>
-          <li>Incoming WebRTC pairing requests require explicit recipient approval (<strong>Accept</strong> or <strong>Decline</strong>) before file transfers are accepted.</li>
-          <li>Browser-received files are capped at 500 MB per file to protect browser memory stability, and auto-download is disabled by default.</li>
-          <li>Only share 6-digit pairing codes or QR links with people you trust.</li>
+          <li>Incoming WebRTC pairing requests require explicit recipient approval (<strong>Accept</strong> or <strong>Decline</strong>) before file transfers are accepted, and pairing codes use <code>crypto.getRandomValues</code>.</li>
+          <li>Browser-received files are capped at 500 MB per file for browser memory stability, active file types (<code>HTML</code>, <code>SVG</code>, scripts/XML) download safely as <code>application/octet-stream</code>, and auto-download is disabled by default.</li>
+          <li>Only share 6-digit pairing codes, 4-digit Browse/Stream PINs, or QR links with people you trust. SpeedShare does not scan peer-to-peer files for malware; inspect unfamiliar files before opening them.</li>
         </ul>
 
-        <h2>5. Children's Privacy &amp; Regional Rights</h2>
+        <h2>6. Children's Privacy, Data Deletion &amp; Regional Rights</h2>
         <p>
-          SpeedShare is not directed to children under 13 (or the minimum digital consent age in your jurisdiction). SpeedShare does not sell personal information or share data for behavioral advertising. Users under GDPR, UK GDPR, CCPA/CPRA, India DPDP Act, or similar laws may delete local site data directly in the browser or contact the developer for privacy inquiries.
+          SpeedShare is not directed to children under 13 (or the minimum digital consent age in your jurisdiction). SpeedShare does not maintain server-side user accounts or profiles, does not sell personal information, and does not share data for behavioral advertising. Users under GDPR, UK GDPR, CCPA/CPRA, India DPDP Act, or similar laws may delete local app or browser data directly on their device or contact the developer for privacy inquiries.
         </p>
 
-        <h2>6. Contact</h2>
+        <h2>7. Changes to This Policy</h2>
+        <p>
+          We may update this Privacy Policy as features or hosting change. Updated versions take effect when published here with a revised "Last updated" date.
+        </p>
+
+        <h2>8. Contact</h2>
         <p>
           Developer: <strong>Navin Kumar Verma</strong><br>
           Email: <a href="mailto:kumarnavinverma7@gmail.com">kumarnavinverma7@gmail.com</a><br>
-          Public Page: <a href="https://github.com/navin280123/speed-share" target="_blank" rel="noopener noreferrer">github.com/navin280123/speed-share</a>
+          Public Website: <a href="https://navin280123.github.io/speed-share/" target="_blank" rel="noopener noreferrer">navin280123.github.io/speed-share/</a><br>
+          Public Repository: <a href="https://github.com/navin280123/speed-share" target="_blank" rel="noopener noreferrer">github.com/navin280123/speed-share</a>
         </p>
       </article>
     </div>
