@@ -88,7 +88,7 @@
         <h2>5. Security &amp; Pairing Consent</h2>
         <ul>
           <li>Incoming WebRTC pairing requests require explicit recipient approval (<strong>Accept</strong> or <strong>Decline</strong>) before file transfers are accepted, and pairing codes use <code>crypto.getRandomValues</code>.</li>
-          <li>Browser-received files are capped at 500 MB per file for browser memory stability, active file types (<code>HTML</code>, <code>SVG</code>, scripts/XML) download safely as <code>application/octet-stream</code>, and auto-download is disabled by default.</li>
+          <li>Browser-received files stream directly to temporary on-device browser storage (Origin Private File System / OPFS) so large multi-GB files work without filling RAM; temporary files are cleared automatically on cancel, reload, or via <strong>Clear all browser data</strong>. Older browsers without OPFS writable stream support fall back to an in-memory 500 MB limit. Active file types (<code>HTML</code>, <code>SVG</code>, scripts/XML) download safely as <code>application/octet-stream</code>, and auto-download is disabled by default.</li>
           <li>Only share 6-digit pairing codes, 4-digit Browse/Stream PINs, or QR links with people you trust. SpeedShare does not scan peer-to-peer files for malware; inspect unfamiliar files before opening them.</li>
         </ul>
 
