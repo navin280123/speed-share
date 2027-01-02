@@ -31,7 +31,7 @@
     <div class="content-wrap" style="max-width:860px; width:100%; margin:0 auto;">
       <article class="card legal-doc">
         <p>
-          SpeedShare values your privacy. This Privacy Policy explains how both the <strong>SpeedShare native applications</strong> (Android, Android TV, iOS, macOS, Windows, and Linux) and <strong>SpeedShare Web</strong> (<a href="https://speedsharenow.web.app" target="_blank" rel="noopener noreferrer">speedsharenow.web.app</a>) handle data, device permissions, and network metadata.
+          SpeedShare values your privacy. This Privacy Policy explains how both the <strong>SpeedShare native applications</strong> (Android, Android TV, iOS, macOS, Windows, and Linux) and <strong>SpeedShare Web</strong> (<a href="https://speedshare.online" target="_blank" rel="noopener noreferrer">speedshare.online</a>) handle data, device permissions, and network metadata.
         </p>
 
         <h2>1. Summary &amp; Zero Server Storage</h2>
@@ -67,7 +67,7 @@
           To pair two browsers over the internet without installation, SpeedShare Web contacts third-party network infrastructure that processes standard internet metadata (such as IP addresses, UDP/TCP ports, timestamps, and HTTP headers like <code>User-Agent</code>):
         </p>
         <ul>
-          <li><strong>Firebase Hosting (Google) &amp; GitHub Pages:</strong> Static web application files are served via Firebase Hosting (<a href="https://speedsharenow.web.app" target="_blank" rel="noopener noreferrer">speedsharenow.web.app</a>, governed by the <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Google / Firebase Privacy Policy</a>) and GitHub Pages (<a href="https://navin280123.github.io/speed-share/" target="_blank" rel="noopener noreferrer">navin280123.github.io/speed-share/</a>, governed by the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>).</li>
+          <li><strong>Cloudflare Workers &amp; GitHub Pages:</strong> Static web application files are served via Cloudflare Workers (<a href="https://speedshare.online" target="_blank" rel="noopener noreferrer">speedshare.online</a>, governed by the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a>) and GitHub Pages (<a href="https://navin280123.github.io/speed-share/" target="_blank" rel="noopener noreferrer">navin280123.github.io/speed-share/</a>, governed by the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>).</li>
           <li><strong>PeerJS Cloud Signaling (<code>0.peerjs.com</code>):</strong> Registers temporary 6-digit pairing codes (<code>speedshare-web-v1-xxxxxx</code>) and relays WebRTC SDP offers/answers and ICE candidates (which contain IP addresses) during pairing.</li>
           <li><strong>Google &amp; Twilio STUN Servers:</strong> Queries <code>stun.l.google.com:19302</code>, <code>stun1.l.google.com:19302</code>, and <code>global.stun.twilio.com:3478</code> strictly to discover public IP/port mappings for NAT traversal.</li>
           <li><strong>No External JavaScript CDNs:</strong> Required libraries (PeerJS and qrcode-generator) are self-hosted directly from this origin so no third-party CDN script requests occur.</li>

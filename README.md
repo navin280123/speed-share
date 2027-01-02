@@ -3,7 +3,7 @@
 **Fast, private, local Wi-Fi file transfer, PIN-locked remote folder browsing, 4K media streaming, and zero-install browser P2P file sharing.**
 
 [![Landing Page](https://img.shields.io/badge/Website-Landing%20Page-2540E8?style=flat-square)](https://navin280123.github.io/speed-share/)
-[![Web App](https://img.shields.io/badge/Web%20App-speedsharenow.web.app-0E7F5A?style=flat-square)](https://speedsharenow.web.app)
+[![Web App](https://img.shields.io/badge/Web%20App-speedshare.online-0E7F5A?style=flat-square)](https://speedshare.online)
 [![Release](https://img.shields.io/badge/Release-v1.2.6-informational?style=flat-square)](https://github.com/navin280123/speed-share/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 
@@ -18,7 +18,7 @@
 | **Android** | [Get on Google Play](https://play.google.com/store/apps/details?id=com.navnit.speedshare&hl=en_IN) | Offline Wi-Fi/Hotspot transfer, Nearby Radar, Browser QR Share, Browse & 4K Stream |
 | **Windows** | [Get on Microsoft Store](https://apps.microsoft.com/detail/9pfbqjvlrwng?hl=en-GB&gl=IN) | Adaptive desktop workspace, drag-and-drop queueing, remote Browse & VLC stream |
 | **macOS** | [Download Speed-Share.dmg (v1.2.6)](https://github.com/navin280123/speed-share/releases/latest/download/Speed-Share.dmg) | 22 MB drag-to-Applications disk image |
-| **Web App** | [Open speedsharenow.web.app](https://speedsharenow.web.app) | Zero-install encrypted browser-to-browser WebRTC transfer |
+| **Web App** | [Open speedshare.online](https://speedshare.online) | Zero-install encrypted browser-to-browser WebRTC transfer |
 
 > **macOS first-launch tip:** Drag **Speed Share** to **Applications**, then Right-click (Control-click) → **Open** on first launch if macOS prompts about an unidentified developer.
 
